@@ -1,9 +1,9 @@
 import React from 'react';
 
-export const PixarClouds: React.FC = () => {
+export const FloatingClouds: React.FC = () => {
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none">
-      {/* 經典玩具總動員臥室風雲朵 1 */}
+      {/* 雲朵 1 */}
       <div className="absolute top-[8%] -left-36 animate-float-cloud-1 opacity-70">
         <div className="relative w-36 h-12 bg-white/70 rounded-full shadow-sm">
           <div className="absolute -top-7 left-6 w-16 h-16 bg-white/70 rounded-full" />

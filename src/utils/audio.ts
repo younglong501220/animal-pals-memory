@@ -10,7 +10,7 @@ class SoundController {
   constructor() {
     // Check localStorage if available
     try {
-      const saved = localStorage.getItem('pixar_memory_muted');
+      const saved = localStorage.getItem('animal_memory_muted');
       if (saved !== null) {
         this.isMuted = saved === 'true';
       }
@@ -26,7 +26,7 @@ class SoundController {
   public setMuted(muted: boolean) {
     this.isMuted = muted;
     try {
-      localStorage.setItem('pixar_memory_muted', String(muted));
+      localStorage.setItem('animal_memory_muted', String(muted));
     } catch {
       // ignore
     }
@@ -130,7 +130,7 @@ class SoundController {
     if (!this.ctx) return;
 
     const now = this.ctx.currentTime;
-    // Pixar trumpet / fanfare arpeggio: A4, C#5, E5, A5, C#6, E6
+    // Fanfare arpeggio: A4, C#5, E5, A5, C#6, E6
     const fanfareNotes = [440, 554.37, 659.25, 880, 1108.73, 1318.5];
 
     fanfareNotes.forEach((freq, i) => {

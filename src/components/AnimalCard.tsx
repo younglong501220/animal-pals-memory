@@ -1,15 +1,15 @@
 import React from 'react';
 import { PlayingCard } from '../types';
-import { PIXAR_BALL_SVG } from '../data/cards';
+import { CARD_BACK_SVG } from '../data/cards';
 
-interface PixarCardProps {
+interface AnimalCardProps {
   card: PlayingCard;
   index: number;
   disabled: boolean;
   onClick: (card: PlayingCard) => void;
 }
 
-export const PixarCard: React.FC<PixarCardProps> = ({
+export const AnimalCard: React.FC<AnimalCardProps> = ({
   card,
   index,
   disabled,
@@ -43,7 +43,7 @@ export const PixarCard: React.FC<PixarCardProps> = ({
           card.isFlipped || card.isMatched ? 'rotate-y-180' : ''
         } ${card.isMatched ? 'animate-match' : ''}`}
       >
-        {/* 卡牌背面 (皮克斯經典球 Luxo Ball) */}
+        {/* 卡牌背面 (爪印圖案) */}
         <div
           className={`absolute inset-0 w-full h-full rounded-2xl backface-hidden flex items-center justify-center p-2.5 transition-all duration-200 border-3 border-white/90 shadow-md ${
             'bg-gradient-to-br from-amber-50 via-amber-100 to-yellow-200 hover:border-amber-400 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]'
@@ -51,11 +51,11 @@ export const PixarCard: React.FC<PixarCardProps> = ({
         >
           <div
             className="w-[82%] h-[82%] flex items-center justify-center pointer-events-none transition-transform duration-200 group-hover:scale-105"
-            dangerouslySetInnerHTML={{ __html: PIXAR_BALL_SVG }}
+            dangerouslySetInnerHTML={{ __html: CARD_BACK_SVG }}
           />
         </div>
 
-        {/* 卡牌正面 (皮克斯角色徽章) */}
+        {/* 卡牌正面 (動物徽章) */}
         <div
           className={`absolute inset-0 w-full h-full rounded-2xl backface-hidden rotate-y-180 flex flex-col items-center justify-between p-2 sm:p-3 bg-white border-3 transition-all duration-200 ${
             card.isMatched

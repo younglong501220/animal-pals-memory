@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Volume2, VolumeX, RotateCcw, Sparkles, BookOpen, Info, X } from 'lucide-react';
 import { PlayingCard, DifficultyMode, BestRecord } from './types';
-import { PIXAR_CARDS, DIFFICULTY_PRESETS } from './data/cards';
-import { PixarCard } from './components/PixarCard';
-import { PixarClouds } from './components/PixarCloud';
+import { ANIMAL_CARDS, DIFFICULTY_PRESETS } from './data/cards';
+import { AnimalCard } from './components/AnimalCard';
+import { FloatingClouds } from './components/FloatingClouds';
 import { ConfettiCanvas } from './components/ConfettiCanvas';
 import { WinModal } from './components/WinModal';
 import { soundManager } from './utils/audio';
@@ -33,7 +33,7 @@ export default function App() {
   // Load best records from localStorage
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('pixar_memory_records');
+      const saved = (localStorage.getItem('animal_memory_records') ?? localStorage.getItem('pixar_memory_records'));
       if (saved) {
         setBestRecords(JSON.parse(saved));
       }
@@ -82,7 +82,7 @@ export default function App() {
 
       const config = DIFFICULTY_PRESETS[targetDifficulty];
       // Select the first N cards based on difficulty
-      const selectedDefs = PIXAR_CARDS.slice(0, config.pairs);
+      const selectedDefs = ANIMAL_CARDS.slice(0, config.pairs);
 
       // Create pairs
       const deck: PlayingCard[] = [];
@@ -230,7 +230,7 @@ export default function App() {
       const newRecords = { ...bestRecords, [difficulty]: updatedBest };
       setBestRecords(newRecords);
       try {
-        localStorage.setItem('pixar_memory_records', JSON.stringify(newRecords));
+        localStorage.setItem('animal_memory_records', JSON.stringify(newRecords));
       } catch {
         // ignore
       }
@@ -251,8 +251,8 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen w-full flex flex-col items-center justify-start py-3 px-3 sm:px-6 overflow-x-hidden bg-gradient-to-b from-[#3a9bdc] via-[#84caef] to-[#e8f7fd] font-sans text-slate-800 select-none">
-      {/* 浮動皮克斯雲朵 (Andy's Room Clouds) */}
-      <PixarClouds />
+      {/* 浮動雲朵 */}
+      <FloatingClouds />
 
       {/* 勝利彩色拉炮 */}
       <ConfettiCanvas active={isGameWon} />
@@ -264,7 +264,7 @@ export default function App() {
           <button
             onClick={() => setShowGuide(true)}
             className="flex items-center gap-1 text-xs font-black text-sky-900 bg-white/80 hover:bg-white px-2.5 py-1.5 rounded-xl shadow-sm border border-sky-100 transition-all cursor-pointer"
-            title="查看經典皮克斯角色介紹"
+            title="查看動物夥伴介紹"
           >
             <BookOpen className="w-3.5 h-3.5 text-sky-600" />
             <span>角色圖鑑</span>
@@ -273,7 +273,7 @@ export default function App() {
           {/* 標題 */}
           <h1 className="text-xl sm:text-2xl font-black text-white tracking-wide drop-shadow-[0_2px_4px_rgba(15,62,102,0.4)] flex items-center gap-1.5">
             <span className="text-2xl">🎈</span>
-            皮克斯翻牌大考驗
+            森林夥伴翻牌大考驗
           </h1>
 
           {/* 難度標籤切換 */}
@@ -373,10 +373,10 @@ export default function App() {
               ? 'grid-cols-4 max-w-[460px]'
               : 'grid-cols-4 sm:grid-cols-5 max-w-[490px]'
           }`}
-          aria-label="皮克斯卡牌翻牌區"
+          aria-label="動物卡牌翻牌區"
         >
           {cards.map((card, idx) => (
-            <PixarCard
+            <AnimalCard
               key={card.instanceId}
               card={card}
               index={idx}
@@ -399,7 +399,7 @@ export default function App() {
           )}
         </div>
         <div className="flex items-center gap-1 text-[11px] text-sky-900/70">
-          <span>皮克斯幾何純向量繪製</span>
+          <span>原創幾何純向量繪製</span>
         </div>
       </footer>
 
@@ -422,7 +422,7 @@ export default function App() {
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <span className="text-2xl">⭐</span>
-                <h3 className="text-lg font-black text-slate-800">皮克斯經典角色圖鑑</h3>
+                <h3 className="text-lg font-black text-slate-800">動物夥伴圖鑑</h3>
               </div>
               <button
                 onClick={() => setShowGuide(false)}
@@ -433,7 +433,7 @@ export default function App() {
             </div>
 
             <div className="overflow-y-auto py-3 space-y-2.5 pr-1">
-              {PIXAR_CARDS.map((char) => (
+              {ANIMAL_CARDS.map((char) => (
                 <div
                   key={char.id}
                   className="flex items-center gap-3 p-2 rounded-2xl bg-sky-50/70 border border-sky-100"
@@ -450,16 +450,19 @@ export default function App() {
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 mt-0.5">
-                      {char.id === 'alien' && '經典披薩星球三眼怪！「爪子是我們的主人～」'}
-                      {char.id === 'mike' && '怪獸電力公司驚嚇專員與毛怪最佳拍檔大眼仔！'}
-                      {char.id === 'up' && '卡爾爺爺用彩色氣球載著回憶小屋飛向仙境瀑布。'}
-                      {char.id === 'nemo' && '擁有特別幸運右鰭的小丑魚，在大海勇敢探索！'}
-                      {char.id === 'cars' && '傳奇 95 號跑車閃電麥坤！Ka-Chow！'}
-                      {char.id === 'ratatouille' && '「人人都可烹飪！」天才料理鼠王雷米。'}
-                      {char.id === 'walle' && '在地球默默清理垃圾數百年的深情機器人。'}
-                      {char.id === 'incredibles' && '超能先生一家的金色發光「i」英雄標誌！'}
-                      {char.id === 'woody_badge' && '胡迪警長胸前的金色五角星星警徽！'}
-                      {char.id === 'coco_guitar' && '骷髏裝飾的白色吉他，彈奏〈Remember Me〉。'}
+                      {char.id === 'fox' && '森林裡最機靈的小狐狸，尾巴尖是奶油色的。'}
+                      {char.id === 'owl' && '夜晚負責站崗的貓頭鷹，眼睛又大又亮。'}
+                      {char.id === 'frog' && '池塘合唱團的主唱，最愛下雨天。'}
+                      {char.id === 'bunny' && '耳朵粉粉的棉花兔，跳得比誰都高。'}
+                      {char.id === 'bear' && '山林裡的蜂蜜鑑定師，熊熊可可。'}
+                      {char.id === 'cat' && '喜歡在屋頂曬太陽的花貓。'}
+                      {char.id === 'penguin' && '戴著藍色毛帽的小企鵝，走路搖搖晃晃。'}
+                      {char.id === 'octopus' && '海底的墨水畫家，八隻腳同時作畫。'}
+                      {char.id === 'hedgehog' && '背著一身栗子刺的小刺蝟。'}
+                      {char.id === 'panda' && '竹林裡的圓滾滾熊貓，手上永遠拿著竹子。'}
+                      {char.id === 'whale' && '會噴出彩虹水柱的藍鯨。'}
+                      {char.id === 'chick' && '剛孵出來的小雞，總是啾啾叫。'}
+                      {char.id === 'turtle' && '慢慢走也一定會到終點的烏龜。'}
                     </p>
                   </div>
                 </div>

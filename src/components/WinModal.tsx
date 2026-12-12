@@ -38,7 +38,7 @@ export const WinModal: React.FC<WinModalProps> = ({
 
   const handleShare = () => {
     const starText = '⭐'.repeat(stars);
-    const text = `🎈 我在《皮克斯翻牌記憶大考驗》以 ${moves} 步、耗時 ${timeFormatted} 獲得了 ${starText}！快來挑戰你的記憶力！`;
+    const text = `🎈 我在《森林夥伴翻牌記憶》以 ${moves} 步、耗時 ${timeFormatted} 獲得了 ${starText}！快來挑戰你的記憶力！`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text).then(() => {
         setCopied(true);
@@ -59,7 +59,7 @@ export const WinModal: React.FC<WinModalProps> = ({
           YOU WIN!
         </h2>
         <p className="text-sm font-bold text-sky-800 mt-1">
-          太棒了！所有皮克斯好朋友都找到了！
+          太棒了！所有動物夥伴都找到了！
         </p>
 
         {/* 星等評價 */}

@@ -16,7 +16,7 @@
   }
 }
 
-/* 經典皮克斯雲朵浮動動畫 */
+/* 雲朵浮動動畫 */
 @keyframes floatCloud {
   0% {
     transform: translateX(-160px);
