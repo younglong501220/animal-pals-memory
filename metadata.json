@@ -1,6 +1,0 @@
-{
-  "name": "森林夥伴：翻牌記憶大考驗",
-  "description": "原創動物翻牌記憶遊戲，內建純 SVG 幾何動物卡牌、3D 翻轉動效、Web Audio 合成音效與過關慶祝拉炮。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
